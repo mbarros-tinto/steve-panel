@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>STEVE · Panel</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🍷</text></svg>" />
+<title>Tablero · Grupo Pioneros</title>
+<link rel="icon" href="https://res.cloudinary.com/drqkiohu8/image/upload/q_auto/f_auto/v1765987524/Logo_Blanco_y_dorado_png_mbekud.png" />
 <style>
   :root {
     --bg: #0f0a0b;
@@ -14,7 +14,7 @@
     --border: #3a2428;
     --text: #f3ebe6;
     --text-dim: #b0a0a0;
-    --accent: #8e1d2f;      /* tinto */
+    --accent: #8e1d2f;
     --accent-2: #c44a5e;
     --gold: #c9a96b;
     --shadow: 0 10px 30px rgba(0,0,0,.45);
@@ -29,177 +29,93 @@
     min-height: 100vh;
     line-height: 1.5;
   }
-  .wrap {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-  }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
+
   header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 40px;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .logo-img {
+    width: 56px; height: 56px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,.35));
   }
-  .logo {
-    width: 44px; height: 44px; border-radius: 10px;
-    background: linear-gradient(135deg, var(--accent) 0%, #5a0f1c 100%);
-    display: grid; place-items: center;
-    font-size: 22px;
-    box-shadow: var(--shadow);
-  }
-  .brand-text h1 {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: .3px;
-  }
-  .brand-text small {
-    color: var(--text-dim);
-    font-size: 12px;
-    display: block;
-    margin-top: 2px;
-  }
-  .meta {
-    font-size: 12px;
-    color: var(--text-dim);
-    text-align: right;
-  }
+  .brand-text h1 { font-size: 22px; font-weight: 600; letter-spacing: .3px; }
+  .brand-text small { color: var(--text-dim); font-size: 12px; display: block; margin-top: 2px; }
+  .meta { font-size: 12px; color: var(--text-dim); text-align: right; }
   .meta b { color: var(--gold); font-weight: 600; }
 
-  .intro {
-    margin-bottom: 28px;
-    max-width: 720px;
-  }
-  .intro h2 {
-    font-size: 28px;
-    font-weight: 600;
-    margin-bottom: 8px;
-    letter-spacing: -.2px;
-  }
-  .intro p {
-    color: var(--text-dim);
-    font-size: 15px;
-  }
+  .intro { margin-bottom: 28px; max-width: 720px; }
+  .intro h2 { font-size: 28px; font-weight: 600; margin-bottom: 8px; letter-spacing: -.2px; }
+  .intro p { color: var(--text-dim); font-size: 15px; }
 
   .section-title {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--text-dim);
-    margin: 28px 0 14px;
-    font-weight: 600;
+    font-size: 12px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--text-dim); margin: 28px 0 14px; font-weight: 600;
   }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
-  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
 
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; gap: 12px;
     transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
-    position: relative;
-    overflow: hidden;
+    position: relative; overflow: hidden;
   }
   .card:hover {
-    background: var(--card-hover);
-    border-color: var(--accent-2);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
+    background: var(--card-hover); border-color: var(--accent-2);
+    transform: translateY(-2px); box-shadow: var(--shadow);
   }
-  .card .head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .card .head { display: flex; align-items: center; gap: 12px; }
   .card .icon {
     width: 40px; height: 40px; border-radius: 10px;
-    display: grid; place-items: center;
-    font-size: 20px;
-    background: rgba(142,29,47,.2);
-    border: 1px solid rgba(196,74,94,.3);
+    display: grid; place-items: center; font-size: 20px;
+    background: rgba(142,29,47,.2); border: 1px solid rgba(196,74,94,.3);
     flex-shrink: 0;
   }
-  .card h3 {
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: .1px;
-  }
-  .card .desc {
-    color: var(--text-dim);
-    font-size: 13px;
-    flex-grow: 1;
-  }
+  .card h3 { font-size: 16px; font-weight: 600; letter-spacing: .1px; }
+  .card .desc { color: var(--text-dim); font-size: 13px; flex-grow: 1; }
   .card .foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--text-dim);
-    margin-top: 6px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; color: var(--text-dim); margin-top: 6px;
   }
   .tag {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(201,169,107,.12);
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .8px;
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    background: rgba(201,169,107,.12); color: var(--gold);
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px;
   }
   .tag.new { background: rgba(196,74,94,.15); color: var(--accent-2); }
   .tag.ext { background: rgba(255,255,255,.06); color: var(--text-dim); }
-  .card .arrow {
-    opacity: .4;
-    transition: opacity .15s ease, transform .15s ease;
-    font-size: 18px;
-  }
+  .card .arrow { opacity: .4; transition: opacity .15s ease, transform .15s ease; font-size: 18px; }
   .card:hover .arrow { opacity: 1; transform: translateX(3px); }
 
-  /* Featured (priority) card */
   .card.featured {
     grid-column: span 2;
     background: linear-gradient(135deg, #2b1117 0%, #1a0b0d 100%);
     border-color: rgba(196,74,94,.35);
   }
   .card.featured::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+    content: ''; position: absolute; inset: 0;
     background: radial-gradient(500px 200px at 100% 0%, rgba(196,74,94,.15), transparent 60%);
     pointer-events: none;
   }
   .card.featured h3 { font-size: 20px; }
   .card.featured .icon {
-    width: 48px; height: 48px;
-    font-size: 24px;
+    width: 48px; height: 48px; font-size: 24px;
     background: linear-gradient(135deg, var(--accent), #5a0f1c);
-    border-color: transparent;
-    color: var(--text);
+    border-color: transparent; color: var(--text);
   }
-  .card.disabled {
-    opacity: .55;
-    cursor: not-allowed;
-    pointer-events: none;
+  .card.featured .desc { font-size: 14px; }
+  .card.featured .sub-links {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;
   }
-  .card.disabled .icon { background: rgba(255,255,255,.06); border-color: var(--border); color: var(--text-dim); }
+  .card.featured .sub-pill {
+    font-size: 11px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.06); color: var(--text-dim);
+    border: 1px solid rgba(255,255,255,.08);
+  }
 
   @media (max-width: 720px) {
     .wrap { padding: 28px 16px 60px; }
@@ -208,15 +124,9 @@
   }
 
   footer {
-    margin-top: 48px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    color: var(--text-dim);
-    font-size: 12px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+    color: var(--text-dim); font-size: 12px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
   footer a { color: var(--gold); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
@@ -227,66 +137,45 @@
 
   <header>
     <div class="brand">
-      <div class="logo">🍷</div>
+      <img class="logo-img" src="https://res.cloudinary.com/drqkiohu8/image/upload/q_auto/f_auto/v1765987524/Logo_Blanco_y_dorado_png_mbekud.png" alt="Grupo Pioneros" />
       <div class="brand-text">
-        <h1>STEVE · Panel</h1>
+        <h1>Tablero · Grupo Pioneros</h1>
         <small>Tinto Banquetería · Vodaeventos · Bordó</small>
       </div>
     </div>
     <div class="meta">
       <div>Acceso con <b>@tintobanqueteria.cl</b></div>
-      <div style="margin-top:2px">Sistemas internos STEVE SpA</div>
+      <div style="margin-top:2px">Sistemas internos</div>
     </div>
   </header>
 
   <div class="intro">
     <h2>Sistemas operativos</h2>
-    <p>Punto único de acceso a las herramientas internas de STEVE. Todos los sistemas requieren sesión con la cuenta corporativa; si aparece un error de permisos, pedir acceso a Manuel.</p>
+    <p>Punto único de acceso a las herramientas internas del grupo. Todos los sistemas requieren sesión con la cuenta corporativa; si aparece un error de permisos, pedir acceso a Manuel.</p>
   </div>
 
-  <div class="section-title">Bonos · Centralizado (prioridad)</div>
+  <div class="section-title">Bonos</div>
   <div class="grid">
-    <a class="card featured" href="https://script.google.com/macros/s/AKfycbxzoKo6_ogpb_U7sBPu2qrkXKBmd9qVJuKzjke_JWNQZBi3E0FgARUViluQJxwZOD2H/exec" target="_blank" rel="noopener">
+    <a class="card featured" href="./bonos/">
       <div class="head">
         <div class="icon">⚡</div>
-        <h3>Sistema Bonos · Centralizado</h3>
+        <h3>Sistema Bonos</h3>
       </div>
-      <div class="desc">Fuente única de verdad del sistema de bonos. Consolida Fotos + CG + Supervisoras por semana operativa. Dashboard, Maestro_Bonos y liquidaciones.</div>
+      <div class="desc">Centralizado (fuente única de verdad) + formularios de carga de bono: Fotos, Supervisoras y CG.</div>
+      <div class="sub-links">
+        <span class="sub-pill">Centralizado</span>
+        <span class="sub-pill">Fotos</span>
+        <span class="sub-pill">Supervisoras</span>
+        <span class="sub-pill">CG</span>
+      </div>
       <div class="foot">
-        <span class="tag new">v29 · Producción</span>
+        <span class="tag new">Centralizado v29</span>
         <span class="arrow">→</span>
       </div>
     </a>
   </div>
 
-  <div class="section-title">Módulos alimentadores de Bonos</div>
-  <div class="grid">
-    <a class="card" href="https://script.google.com/macros/s/AKfycbxvmJwrz1F6aq9k8353xMNh2EMfgpU8PXAh7aeeDfV1LDeo75Wb8JP32tbZIWV47_YY/exec" target="_blank" rel="noopener">
-      <div class="head">
-        <div class="icon">📸</div>
-        <h3>Fotos 2.0</h3>
-      </div>
-      <div class="desc">Captura de fotos por evento y su bono asociado. Alimenta Centralizado.</div>
-      <div class="foot">
-        <span class="tag">v37</span>
-        <span class="arrow">→</span>
-      </div>
-    </a>
-
-    <a class="card" href="https://script.google.com/macros/s/AKfycbyzQPkvD6HGelsOgO72ZI0N30G7BV6UN3I1Gyaq65135PfnWBytlhs4YHhzTjOQQa16/exec" target="_blank" rel="noopener">
-      <div class="head">
-        <div class="icon">🧭</div>
-        <h3>Control de Gestión (CG)</h3>
-      </div>
-      <div class="desc">Registro operativo del CG de cada evento. Alimenta Centralizado.</div>
-      <div class="foot">
-        <span class="tag">v17</span>
-        <span class="arrow">→</span>
-      </div>
-    </a>
-  </div>
-
-  <div class="section-title">Pagos y finanzas</div>
+  <div class="section-title">Pagos y Finanzas</div>
   <div class="grid">
     <a class="card" href="https://script.google.com/macros/s/AKfycbwu3GKW5WkQJHr8TA1iQYsWKWFoG2HLxLDFDzbaYWxYi_a9wAVQqBSmKXQtOxEaIqoqUA/exec" target="_blank" rel="noopener">
       <div class="head">
@@ -301,28 +190,55 @@
     </a>
   </div>
 
-  <div class="section-title">Evaluaciones</div>
+  <div class="section-title">Comercial</div>
   <div class="grid">
-    <a class="card" href="https://script.google.com/macros/s/AKfycbyyWVcXYpFovJ2YiQayepM2yVzygJXM1-9Y27-3aF6HR91ECBKcNtoEQkvYgGpOGU64/exec" target="_blank" rel="noopener">
+    <a class="card" href="https://script.google.com/macros/s/AKfycbwW4uxRS0jSaS27B8J8XiDLH2gal5CktKzTfszlE26w1mBLY-fGYYZnsEN3__Rn20kXlg/exec" target="_blank" rel="noopener">
       <div class="head">
-        <div class="icon">👥</div>
-        <h3>Evaluación Supervisoras</h3>
+        <div class="icon">📈</div>
+        <h3>Dashboard Gestión Comercial</h3>
       </div>
-      <div class="desc">Visualizador + formulario de evaluación post-evento. Dashboard de desempeño por supervisora.</div>
+      <div class="desc">Indicadores y embudos comerciales del grupo Pioneros con filtro por rango de fechas.</div>
       <div class="foot">
-        <span class="tag">v31</span>
+        <span class="tag">v4</span>
         <span class="arrow">→</span>
       </div>
     </a>
 
-    <a class="card disabled" href="#" aria-disabled="true">
+    <a class="card" href="https://script.google.com/macros/s/AKfycbz1bVXgkUS9FC5AL87ybZNmsnx479I8Ie9TMfxw57YQZn8HAnh8CXNroGBxI7NDQW7Q/exec" target="_blank" rel="noopener">
+      <div class="head">
+        <div class="icon">🍽️</div>
+        <h3>Sistema Degustaciones</h3>
+      </div>
+      <div class="desc">Formulario de degustación de eventos. Para el informe/reportes, agregar <code>?page=reportes</code> en la URL.</div>
+      <div class="foot">
+        <span class="tag">v101</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="section-title">Evaluaciones</div>
+  <div class="grid">
+    <a class="card" href="https://script.google.com/macros/s/AKfycbyyWVcXYpFovJ2YiQayepM2yVzygJXM1-9Y27-3aF6HR91ECBKcNtoEQkvYgGpOGU64/exec?page=visualizador" target="_blank" rel="noopener">
+      <div class="head">
+        <div class="icon">👥</div>
+        <h3>Evaluación Supervisoras</h3>
+      </div>
+      <div class="desc">Visualizador analítico post-evento: desempeño por supervisora, criterios y bonos asociados.</div>
+      <div class="foot">
+        <span class="tag">v31 · visualizador</span>
+        <span class="arrow">→</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://script.google.com/macros/s/AKfycbzAiqCVrr96pQ21JiVaB1HOWQr76--7Vian-mgqyG_DlLp-ZjxVuF878bP6BEUSbmKm/exec?page=dashboard" target="_blank" rel="noopener">
       <div class="head">
         <div class="icon">💍</div>
         <h3>Evaluación Novios</h3>
       </div>
-      <div class="desc">Encuesta post-evento para novios/familias. Pendiente de publicar deployment en este panel.</div>
+      <div class="desc">Dashboard de encuestas de novios post-evento. El formulario público es la misma URL sin <code>?page=dashboard</code>.</div>
       <div class="foot">
-        <span class="tag ext">Próximamente</span>
+        <span class="tag">v1 · dashboard</span>
         <span class="arrow">→</span>
       </div>
     </a>
@@ -344,7 +260,7 @@
   </div>
 
   <footer>
-    <div>STEVE SpA · Uso interno</div>
+    <div>Grupo Pioneros · Uso interno</div>
     <div>Código: <a href="https://github.com/mbarros-tinto" target="_blank" rel="noopener">github.com/mbarros-tinto</a></div>
   </footer>
 
